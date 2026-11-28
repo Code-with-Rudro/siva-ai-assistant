@@ -1,0 +1,10 @@
+{
+  "action_taken": "Refund issued",
+  "refund_amount": 49.99,
+  "refund_id": "ref_local_001",
+  "policy_compliant": true,
+  "customer_email": {
+    "subject": "Refund for Duplicate Charge",
+    "body": "Dear Sarah Johnson,\n\nThank you for reaching out. We have processed a refund for the duplicate charge that you reported on your February bill. Your refund amount is $49.99 and the transaction ID is ref_local_001. Please allow 3-5 business days for the refund to reflect in your account.\n\nIf you have any further questions, please don't hesitate to contact us.\n\nBest regards,\n[Your Company Name]"
+  }
+}
