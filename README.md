@@ -61,8 +61,7 @@ ai-cookbook/
 ├── .gitignore              # Git ignore configuration
 ├── .python-version         # Python version configuration
 ├── LICENCE                 # Repository license
-├── README.md               # Main repository documentation
-└── requirements.txt        # Root Python dependencies, if applicable
+└── README.md               # Main repository documentation
 ```
 
 *Individual folders may contain their own README files, dependency files, and setup instructions.*
@@ -170,13 +169,13 @@ source venv/bin/activate
 
 ### 4. Install Dependencies
 
-If you are setting up the root-level Python environment:
+There is no root-level `requirements.txt`. Install dependencies from the subproject you want to run. For Siva AI Assistant, from the repository root:
 
 ```bash
-pip install -r requirements.txt
+pip install -r mcp-ai-assistant/backend/requirements.txt
 ```
 
-Some subprojects have independent dependencies. Check their individual requirements files before installing or running them.
+See the [Siva setup guide](mcp-ai-assistant/README.md#9-installation-and-setup) for the required local services and configuration.
 
 ### 5. Configure Environment Variables
 
