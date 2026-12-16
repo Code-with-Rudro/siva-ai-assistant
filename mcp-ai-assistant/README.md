@@ -390,7 +390,7 @@ Additional endpoints for memory management, productivity, research, automation, 
 
 Install the following:
 
-1. Python 3.10 or compatible project-supported version.
+1. Python 3.12 (the version specified in the repository's `.python-version`).
 2. Node.js and npm.
 3. Git.
 4. Ollama.
@@ -401,8 +401,8 @@ Install the following:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd mcp-ai-assistant
+git clone https://github.com/Code-with-Rudro/siva-ai-assistant.git
+cd siva-ai-assistant/mcp-ai-assistant
 ```
 
 ### Step 2: Backend Setup
@@ -417,12 +417,7 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks virtual-environment activation, use:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-```
+On Linux or macOS, use `python3 -m venv venv` and `source venv/bin/activate` from the `backend` directory. Alternatively, run pip and Uvicorn directly with the virtual environment's Python executable without activating it.
 
 ### Step 3: Configure Ollama
 
@@ -430,6 +425,7 @@ Install and start Ollama, then download the model:
 
 ```bash
 ollama pull qwen2.5:7b
+ollama pull nomic-embed-text
 ```
 
 Verify the model:
@@ -438,27 +434,24 @@ Verify the model:
 ollama list
 ```
 
-### Step 4: Configure Environment Variables
+### Step 4: Configure local services and environment variables
 
-Create a `.env` file inside the backend directory.
+Start Qdrant locally, then verify that it is reachable at `http://localhost:6333`. From the `backend` directory, copy [`.env.example`](backend/.env.example) to `.env` and adjust the values for your environment.
 
-Example:
-
-```env
-OLLAMA_MODEL=qwen2.5:7b
-
-OLLAMA_BASE_URL=http://localhost:11434
-
-QDRANT_URL=http://localhost:6333
-
-SARVAM_API_KEY=your_sarvam_api_key
-
-TESSERACT_PATH=C:\Program Files\Tesseract-OCR\tesseract.exe
+```powershell
+Copy-Item .env.example .env
 ```
 
-Adjust the variable names to match the actual configuration used by the backend.
+On Linux or macOS, use `cp .env.example .env` instead.
 
-**Important:** Never commit `.env` files, API keys, passwords, or private credentials to GitHub.
+- `QDRANT_URL` and `QDRANT_COLLECTION` configure persistent memory. Use your existing collection name if you already have stored memories.
+- `EMBEDDING_MODEL` must refer to an installed Ollama embedding model that returns 768-dimensional vectors, matching both Qdrant collections.
+- `SARVAM_API_KEY` is required for speech endpoints, not text-only chat.
+- `OLLAMA_BASE_URL`, `OLLAMA_API_KEY`, and `LLM_MODEL` configure the standalone `llm.py` example. The main agent currently uses the local Ollama endpoint and `qwen2.5:7b` directly.
+
+**OCR limitation:** `document_processor.py` currently uses the Windows Tesseract installation path. On other operating systems, or if Tesseract is installed elsewhere, OCR will require adjusting the executable path. Text-only chat and documents with embedded text do not require Tesseract execution.
+
+**Important:** Never commit `.env` files, API keys, passwords, or private credentials to GitHub. The backend is intended for local use and does not yet provide user authentication. Do not expose it directly to the public internet.
 
 ### Step 5: Start the Backend
 
@@ -466,21 +459,15 @@ Adjust the variable names to match the actual configuration used by the backend.
 uvicorn main:app --reload
 ```
 
-If your FastAPI application is located inside a package, use the corresponding module path, for example:
-
-```powershell
-uvicorn app.main:app --reload
-```
+Run this command from the `mcp-ai-assistant/backend` directory. The current application is defined in `main.py`.
 
 ### Step 6: Frontend Setup
 
-Open a new terminal:
+Open a new terminal in the `mcp-ai-assistant` directory:
 
 ```powershell
 cd frontend
-
-npm install
-
+npm ci
 npm run dev
 ```
 
@@ -805,7 +792,7 @@ fix/chat-api
 
 ## 17. License
 
-Choose and add an appropriate open-source license before distributing the project publicly.
+See the repository's [MIT license](../LICENCE).
 
 ---
 
